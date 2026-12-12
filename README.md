@@ -1,29 +1,42 @@
-# CFA L1 刷题 App
+# CFA L1 刷题 App（开源工具）
 
-把 **2025 CFA Program Curriculum Level I** 十卷教材的 1063 道课后题，做成一个可以装在安卓手机上、完全离线的刷题 App。
+把 CFA 一级教材的课后题做成一个能装进安卓手机、完全离线的刷题 App。
 
-> 不是网页、不是 Anki 卡片，是真正的选择题刷题：点选项 → 立刻判对错 → 看解析。
+> 这是一个**工具**：仓库自带 20 道示例题用于演示，完整题库需要你用自己的官方教材导入（见「生成完整题库」）。这样既不传播受版权保护的教材内容，你也能刷到全部题目。
 
 ## 下载
 
-到 [Releases](https://github.com/3990432632-create/cfa-l1-quiz/releases) 下载 `CFA_L1_刷题_v1.0.apk`，传到安卓手机安装即可（Android 5.1+，首次安装需允许「未知来源」）。
+[Releases](https://github.com/3990432632-create/cfa-l1-quiz/releases) 里有**演示版 APK**（含 20 道示例题），装上先看效果。
+
+完整版请按下面步骤自己生成。
 
 ## 功能
 
-- **题库**：10 卷全覆盖（数量方法 / 经济学 / 公司发行人 / 财报 / 权益 / 固收 / 衍生品 / 另类 / 组合 / 道德），1063 道课后题，1305 个术语。
-- **做题**：逐题作答，点选项立即判对错，显示中英双语解析。
-- **错题本**：答错自动收录，重刷答对自动移出。
-- **进度**：每卷 / 每章正确率、总进度，本地保存。
-- **术语表**：1305 个英文术语，中英对照，可搜索。
-- **离线**：所有数据打包在 App 内，不需要联网。
+- 按卷 / 章节选题，逐题作答
+- 点选项立刻判对错，显示解析（支持中英双语）
+- 错题本：答错自动收录，重答对自动移出
+- 正确率统计：每卷 / 全局进度
+- 术语表：中英对照，可搜索
+- 完全离线，不需要联网
 
-## 技术栈
+## 生成完整题库
 
-- 纯前端单页（HTML + 原生 JS + CSS），无框架、无构建步骤。
-- 题库数据：`www/data.js`（由 `scripts/generate_web_data.py` 从结构化 JSON 合并生成）。
-- 打包：Capacitor 6 + Android WebView。
+前提：你有 **2025 CFA Level I Curriculum** 的 EPUB（官方教材 / 学习平台可下载）。
 
-## 构建
+1. 把 EPUB 放到一个目录，例如 `F:\CFA\epub`（文件名形如 `cfa-program2025L1V1.epub`）。
+2. 修改 `scripts/extract.py` 里的 `EPUB_DIR` 指向该目录。
+3. 运行：
+
+```bash
+python scripts/extract.py        # 生成 _data/v01.json ... v10.json
+python scripts/build_data.py     # 生成 www/data.js（英文解析）
+```
+
+`build_data.py` 会优先读 `_data/zh_vNN.json`（如果你自己做了中文映射），没有就用英文版 `vNN.json`，此时解析为英文、术语表也一样。
+
+4. 重新构建 APK（见下）。
+
+## 构建 APK
 
 需要：Node 18+、JDK 17、Android SDK（platforms;android-34 / build-tools;34.0.0）。
 
@@ -31,22 +44,21 @@
 npm install                 # 安装 Capacitor
 npx cap add android         # 生成 android/ 工程
 npx cap sync                # 把 www/ 拷进 android assets
-cd android
-gradlew.bat assembleDebug   # Windows；macOS/Linux 用 ./gradlew
+cd android && gradlew.bat assembleDebug   # macOS/Linux 用 ./gradlew
 # 产物：android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ## 目录
 
 ```
-www/         前端源码（index.html / app.js / style.css / data.js）
-scripts/     题库生成脚本
+www/          前端源码（index.html / app.js / style.css / data.js 示例数据）
+scripts/      extract.py（教材→JSON）、build_data.py（JSON→data.js）
 package.json, capacitor.config.json
 ```
 
 ## 免责声明
 
-- 本题库内容来自 CFA Institute 公开出版的 **2025 Level I Curriculum** 课后题，版权归 CFA Institute 所有。
-- 本项目仅用于**个人学习**，不用于商业用途，不售卖任何课程或资料。
-- 中文解析由项目作者翻译，仅供参考；以官方英文原版为准。
+- 本项目是**刷题工具**，仓库不包含受版权保护的教材原文。
+- 题库内容版权归 **CFA Institute** 所有；使用本项目导入教材内容时，请确保你合法持有该教材，并仅用于个人学习。
+- 不用于商业用途，不售卖任何课程或资料。
 - 若权利方认为内容侵权，请联系删除。
