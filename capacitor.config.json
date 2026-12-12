@@ -1,0 +1,8 @@
+{
+  "appId": "com.cfa.level1.quiz",
+  "appName": "CFA L1 刷题",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

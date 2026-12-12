@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b6e4f">
+<title>CFA L1 刷题</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <button id="backBtn" class="ghost" hidden>‹ 返回</button>
+    <div id="title">CFA L1 刷题</div>
+    <div id="topSpacer"></div>
+  </header>
+
+  <main id="content"></main>
+
+  <nav id="tabbar">
+    <button data-nav="home" class="tab active">题库</button>
+    <button data-nav="wrong" class="tab">错题本<span id="wrongBadge" class="badge" hidden></span></button>
+    <button data-nav="glossary" class="tab">术语表</button>
+    <button data-nav="stats" class="tab">统计</button>
+  </nav>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
